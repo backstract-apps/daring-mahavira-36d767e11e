@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: daring-mahavira-36d767e11e-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-acf739-coll-518ed407ee0847beae39103f861e1d86/ # e.g. /infallible-naveen-... daring-mahavira-36d767e11e/
+  scaleTargetRef:
+    name: daring-mahavira-36d767e11e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: daring-mahavira-36d767e11e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
